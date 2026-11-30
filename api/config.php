@@ -1,20 +1,36 @@
 <?php
 /* ============================================================
-   Pocket Slop — настройки генератора.
-   Этот файл никогда не отдаётся в браузер.
+   Pocket Slop — настройки генератора. В браузер не отдаётся.
    ============================================================ */
 
 return [
     'api_url'     => 'https://routerai.ru/api/v1/chat/completions',
-    'api_key'     => 'sk-ATG0WFUh-rdIlbVlNgIhzZbq10LsZtZzI_KEY',
-    'auth_prefix' => 'Bearer ',          // если роутер ждёт голый ключ — поставь ''
+    'api_key'     => 'sk-ATG0WFUh-rdIlbVlNgIhzZbq10LsZtZz',
+    'auth_prefix' => 'auto',              // 'auto' | 'Bearer ' | ''
     'model'       => 'deepseek/deepseek-v4.1-flash-1017',
 
     'prompt_file' => __DIR__ . '/prompt.txt',
 
+    /* --- лимиты и обрывы --- */
+    'max_tokens'          => 10000,
+    'token_fallbacks'     => [8000, 6000, 4096],  // если роутер не примет 10000
+    'timeout'             => 300,
+    'auto_continue'       => true,
+    'max_continue_rounds' => 4,
+
+    /* --- экономия токенов --- */
+    'compact_json'  => true,   // просить JSON в одну строку
+    'target_blocks' => 70,     // ориентир объёма проекта
+
+    /* Этот текст ВСЕГДА добавляется в самый конец запроса. */
+    'compact_tail' =>
+        "ВАЖНО: длина ответа ограничена. Сделай компактнее — меньше блоков, " .
+        "короче имена, без повторов и без лишних украшений. " .
+        "JSON минифицированный, в одну строку, без отступов. " .
+        "Ответ обязан быть законченным и закрыться скобкой }. " .
+        "Лучше меньше логики, но целиком.",
+
     'temperature' => 0.3,
-    'max_tokens'  => 6000,
-    'timeout'     => 180,
-    'json_mode'   => true,               // response_format: json_object
-    'rate_limit'  => 40,                 // запросов в минуту на сессию
+    'json_mode'   => true,
+    'rate_limit'  => 40,
 ];

@@ -1,0 +1,27 @@
+{
+    "ok": true,
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "prompt": "Кликер по актёру: счёт растёт при нажатии, сверху видно счёт и число кликов, при клике летят частицы и звучит щелчок, рекорд сохраняется.",
+    "content": "{\"type\":\"clicker\",\"title\":\"Кликер по актёру\",\"actor\":{\"img\":\"actor.png\",\"alt\":\"Актёр\"},\"hud\":[{\"id\":\"score\",\"label\":\"Счёт\",\"init\":0},{\"id\":\"clicks\",\"label\":\"Клики\",\"init\":0},{\"id\":\"record\",\"label\":\"Рекорд\",\"init\":0}],\"onClick\":[{\"do\":\"inc\",\"target\":\"score\",\"value\":1},{\"do\":\"inc\",\"target\":\"clicks\",\"value\":1},{\"do\":\"if\",\"cond\":\"score>record\",\"then\":[{\"do\":\"set\",\"target\":\"record\",\"from\":\"score\"}]},{\"do\":\"particles\",\"at\":\"pointer\",\"count\":14,\"color\":\"#ffd700\",\"size\":6,\"life\":700},{\"do\":\"sound\",\"src\":\"click.mp3\",\"volume\":0.6}],\"storage\":{\"type\":\"localStorage\",\"key\":\"actorClicker\",\"fields\":[\"record\"]},\"layout\":{\"header\":[\"score\",\"clicks\",\"record\"],\"main\":\"actor\"}}",
+    "finishReason": "stop",
+    "usage": {
+        "prompt_tokens": 295,
+        "completion_tokens": 2145,
+        "total_tokens": 2440
+    },
+    "rounds": 1,
+    "roundLog": [
+        {
+            "round": 1,
+            "of": 4,
+            "finish": "stop",
+            "chars": 666
+        }
+    ],
+    "truncated": false,
+    "maxTokens": 10000,
+    "compactTail": "ВАЖНО: длина ответа ограничена. Сделай компактнее — меньше блоков, короче имена, без повторов и без лишних украшений. JSON минифицированный, в одну строку, без отступов. Ответ обязан быть законченным и закрыться скобкой }. Лучше меньше логики, но целиком.",
+    "error": "",
+    "id": "2026-11-30_19-00-24_5be720",
+    "createdAt": "2026-11-30T19:00:24+03:00"
+}
