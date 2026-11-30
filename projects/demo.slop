@@ -1,0 +1,1172 @@
+{
+  "format": "pocket-slop-project",
+  "version": 1,
+  "exportedAt": "2026-11-13T13:51:44.559Z",
+  "app": {
+    "name": "Pocket Slop",
+    "version": "0.6.1"
+  },
+  "state": {
+    "actors": [
+      {
+        "id": "a1",
+        "name": "Игрок",
+        "x": 580,
+        "y": 260,
+        "direction": 90,
+        "visible": true,
+        "image": "",
+        "say": "",
+        "artOffset": 0,
+        "size": 100,
+        "layer": 0
+      },
+      {
+        "id": "a2",
+        "name": "Звезда",
+        "x": 180,
+        "y": 120,
+        "direction": 90,
+        "visible": true,
+        "image": "",
+        "say": "",
+        "artOffset": 0,
+        "size": 70,
+        "layer": 0
+      },
+      {
+        "id": "a3",
+        "name": "Враг",
+        "x": 980,
+        "y": 420,
+        "direction": 90,
+        "visible": true,
+        "image": "",
+        "say": "",
+        "artOffset": 0,
+        "size": 85,
+        "layer": 0
+      }
+    ],
+    "blocks": [
+      {
+        "id": "b1",
+        "defId": "whenRun",
+        "actorId": "a1",
+        "x": 40,
+        "y": 40,
+        "values": {},
+        "next": "b2",
+        "prev": null
+      },
+      {
+        "id": "b2",
+        "defId": "textClearAll",
+        "actorId": "a1",
+        "x": 40,
+        "y": 86,
+        "values": {},
+        "next": "b3",
+        "prev": "b1"
+      },
+      {
+        "id": "b3",
+        "defId": "textCreate",
+        "actorId": "a1",
+        "x": 40,
+        "y": 124,
+        "values": {
+          "name": "title",
+          "content": "\"Pocket Slop\"",
+          "x": "40",
+          "y": "28"
+        },
+        "next": "b4",
+        "prev": "b2"
+      },
+      {
+        "id": "b4",
+        "defId": "textSetSize",
+        "actorId": "a1",
+        "x": 40,
+        "y": 165,
+        "values": {
+          "text": "title",
+          "size": "34"
+        },
+        "next": "b5",
+        "prev": "b3"
+      },
+      {
+        "id": "b5",
+        "defId": "textSetColor",
+        "actorId": "a1",
+        "x": 40,
+        "y": 207,
+        "values": {
+          "text": "title",
+          "color": "#b58b3d"
+        },
+        "next": "b6",
+        "prev": "b4"
+      },
+      {
+        "id": "b6",
+        "defId": "textSetShadow",
+        "actorId": "a1",
+        "x": 40,
+        "y": 253,
+        "values": {
+          "text": "title",
+          "value": "on"
+        },
+        "next": "b7",
+        "prev": "b5"
+      },
+      {
+        "id": "b7",
+        "defId": "textCreate",
+        "actorId": "a1",
+        "x": 40,
+        "y": 295,
+        "values": {
+          "name": "scoreText",
+          "content": "\"Счёт: 0\"",
+          "x": "40",
+          "y": "70"
+        },
+        "next": "b8",
+        "prev": "b6"
+      },
+      {
+        "id": "b8",
+        "defId": "textSetSize",
+        "actorId": "a1",
+        "x": 40,
+        "y": 336,
+        "values": {
+          "text": "scoreText",
+          "size": "20"
+        },
+        "next": "b9",
+        "prev": "b7"
+      },
+      {
+        "id": "b9",
+        "defId": "textSetColor",
+        "actorId": "a1",
+        "x": 40,
+        "y": 378,
+        "values": {
+          "text": "scoreText",
+          "color": "#7aa2f7"
+        },
+        "next": "b10",
+        "prev": "b8"
+      },
+      {
+        "id": "b10",
+        "defId": "textSetShadow",
+        "actorId": "a1",
+        "x": 40,
+        "y": 424,
+        "values": {
+          "text": "scoreText",
+          "value": "on"
+        },
+        "next": "b11",
+        "prev": "b9"
+      },
+      {
+        "id": "b11",
+        "defId": "textCreate",
+        "actorId": "a1",
+        "x": 40,
+        "y": 466,
+        "values": {
+          "name": "logText",
+          "content": "\"Кликов: 0\"",
+          "x": "40",
+          "y": "100"
+        },
+        "next": "b12",
+        "prev": "b10"
+      },
+      {
+        "id": "b12",
+        "defId": "textSetSize",
+        "actorId": "a1",
+        "x": 40,
+        "y": 507,
+        "values": {
+          "text": "logText",
+          "size": "14"
+        },
+        "next": "b13",
+        "prev": "b11"
+      },
+      {
+        "id": "b13",
+        "defId": "textSetColor",
+        "actorId": "a1",
+        "x": 40,
+        "y": 549,
+        "values": {
+          "text": "logText",
+          "color": "#9aa5b8"
+        },
+        "next": "b14",
+        "prev": "b12"
+      },
+      {
+        "id": "b14",
+        "defId": "textCreate",
+        "actorId": "a1",
+        "x": 40,
+        "y": 595,
+        "values": {
+          "name": "helpText",
+          "content": "\"WASD / стрелки. Клик по игроку. P — физика.\"",
+          "x": "40",
+          "y": "580"
+        },
+        "next": "b15",
+        "prev": "b13"
+      },
+      {
+        "id": "b15",
+        "defId": "textSetSize",
+        "actorId": "a1",
+        "x": 40,
+        "y": 636,
+        "values": {
+          "text": "helpText",
+          "size": "14"
+        },
+        "next": "b16",
+        "prev": "b14"
+      },
+      {
+        "id": "b16",
+        "defId": "textSetColor",
+        "actorId": "a1",
+        "x": 40,
+        "y": 678,
+        "values": {
+          "text": "helpText",
+          "color": "#697184"
+        },
+        "next": "b17",
+        "prev": "b15"
+      },
+      {
+        "id": "b17",
+        "defId": "setVar",
+        "actorId": "a1",
+        "x": 40,
+        "y": 724,
+        "values": {
+          "var": "score",
+          "value": "num(storageGet(\"bestScore\"))"
+        },
+        "next": "b18",
+        "prev": "b16"
+      },
+      {
+        "id": "b18",
+        "defId": "functionCall",
+        "actorId": "a1",
+        "x": 40,
+        "y": 766,
+        "values": {
+          "func": "updateScore",
+          "args": "",
+          "result": ""
+        },
+        "next": "b19",
+        "prev": "b17"
+      },
+      {
+        "id": "b19",
+        "defId": "soundBeep",
+        "actorId": "a1",
+        "x": 40,
+        "y": 808,
+        "values": {
+          "freq": "440",
+          "dur": "0.08",
+          "type": "sine",
+          "vol": "0.12"
+        },
+        "next": "b20",
+        "prev": "b18"
+      },
+      {
+        "id": "b20",
+        "defId": "say",
+        "actorId": "a1",
+        "x": 40,
+        "y": 850,
+        "values": {
+          "text": "\"Легенда запущена\""
+        },
+        "next": null,
+        "prev": "b19"
+      },
+      {
+        "id": "b30",
+        "defId": "whileStart",
+        "actorId": "a1",
+        "x": 350,
+        "y": 46,
+        "values": {
+          "cond": "true"
+        },
+        "next": "b31",
+        "prev": "b143"
+      },
+      {
+        "id": "b31",
+        "defId": "ifStart",
+        "actorId": "a1",
+        "x": 350,
+        "y": 87,
+        "values": {
+          "cond": "key(\"left\") || key(\"a\")"
+        },
+        "next": "b32",
+        "prev": "b30"
+      },
+      {
+        "id": "b32",
+        "defId": "changeX",
+        "actorId": "a1",
+        "x": 350,
+        "y": 128,
+        "values": {
+          "dx": "-$speed"
+        },
+        "next": "b33",
+        "prev": "b31"
+      },
+      {
+        "id": "b33",
+        "defId": "ifEnd",
+        "actorId": "a1",
+        "x": 350,
+        "y": 169,
+        "values": {},
+        "next": "b34",
+        "prev": "b32"
+      },
+      {
+        "id": "b34",
+        "defId": "ifStart",
+        "actorId": "a1",
+        "x": 350,
+        "y": 207,
+        "values": {
+          "cond": "key(\"right\") || key(\"d\")"
+        },
+        "next": "b35",
+        "prev": "b33"
+      },
+      {
+        "id": "b35",
+        "defId": "changeX",
+        "actorId": "a1",
+        "x": 350,
+        "y": 248,
+        "values": {
+          "dx": "$speed"
+        },
+        "next": "b36",
+        "prev": "b34"
+      },
+      {
+        "id": "b36",
+        "defId": "ifEnd",
+        "actorId": "a1",
+        "x": 350,
+        "y": 289,
+        "values": {},
+        "next": "b37",
+        "prev": "b35"
+      },
+      {
+        "id": "b37",
+        "defId": "ifStart",
+        "actorId": "a1",
+        "x": 350,
+        "y": 327,
+        "values": {
+          "cond": "key(\"up\") || key(\"w\")"
+        },
+        "next": "b38",
+        "prev": "b36"
+      },
+      {
+        "id": "b38",
+        "defId": "changeY",
+        "actorId": "a1",
+        "x": 350,
+        "y": 368,
+        "values": {
+          "dy": "-$speed"
+        },
+        "next": "b39",
+        "prev": "b37"
+      },
+      {
+        "id": "b39",
+        "defId": "ifEnd",
+        "actorId": "a1",
+        "x": 350,
+        "y": 409,
+        "values": {},
+        "next": "b40",
+        "prev": "b38"
+      },
+      {
+        "id": "b40",
+        "defId": "ifStart",
+        "actorId": "a1",
+        "x": 350,
+        "y": 447,
+        "values": {
+          "cond": "key(\"down\") || key(\"s\")"
+        },
+        "next": "b41",
+        "prev": "b39"
+      },
+      {
+        "id": "b41",
+        "defId": "changeY",
+        "actorId": "a1",
+        "x": 350,
+        "y": 488,
+        "values": {
+          "dy": "$speed"
+        },
+        "next": "b42",
+        "prev": "b40"
+      },
+      {
+        "id": "b42",
+        "defId": "ifEnd",
+        "actorId": "a1",
+        "x": 350,
+        "y": 529,
+        "values": {},
+        "next": "b43",
+        "prev": "b41"
+      },
+      {
+        "id": "b43",
+        "defId": "keepInStage",
+        "actorId": "a1",
+        "x": 350,
+        "y": 567,
+        "values": {},
+        "next": "b44",
+        "prev": "b42"
+      },
+      {
+        "id": "b44",
+        "defId": "wait",
+        "actorId": "a1",
+        "x": 350,
+        "y": 605,
+        "values": {
+          "sec": "0.03"
+        },
+        "next": "b45",
+        "prev": "b43"
+      },
+      {
+        "id": "b45",
+        "defId": "whileEnd",
+        "actorId": "a1",
+        "x": 350,
+        "y": 646,
+        "values": {},
+        "next": null,
+        "prev": "b44"
+      },
+      {
+        "id": "b60",
+        "defId": "whenActorPressed",
+        "actorId": "a1",
+        "x": 640,
+        "y": 40,
+        "values": {},
+        "next": "b61",
+        "prev": null
+      },
+      {
+        "id": "b61",
+        "defId": "changeVar",
+        "actorId": "a1",
+        "x": 640,
+        "y": 86,
+        "values": {
+          "var": "score",
+          "delta": "1"
+        },
+        "next": "b62",
+        "prev": "b60"
+      },
+      {
+        "id": "b62",
+        "defId": "addToList",
+        "actorId": "a1",
+        "x": 640,
+        "y": 128,
+        "values": {
+          "list": "history",
+          "item": "\"click\""
+        },
+        "next": "b63",
+        "prev": "b61"
+      },
+      {
+        "id": "b63",
+        "defId": "functionCall",
+        "actorId": "a1",
+        "x": 640,
+        "y": 170,
+        "values": {
+          "func": "updateScore",
+          "args": "",
+          "result": ""
+        },
+        "next": "b64",
+        "prev": "b62"
+      },
+      {
+        "id": "b64",
+        "defId": "storageSaveVar",
+        "actorId": "a1",
+        "x": 640,
+        "y": 212,
+        "values": {
+          "var": "score",
+          "key": "bestScore"
+        },
+        "next": "b65",
+        "prev": "b63"
+      },
+      {
+        "id": "b65",
+        "defId": "spawnParticleActor",
+        "actorId": "a1",
+        "x": 640,
+        "y": 254,
+        "values": {
+          "color": "#b58b3d",
+          "size": "6",
+          "speed": "4",
+          "life": "0.9"
+        },
+        "next": "b66",
+        "prev": "b64"
+      },
+      {
+        "id": "b66",
+        "defId": "soundBeep",
+        "actorId": "a1",
+        "x": 640,
+        "y": 300,
+        "values": {
+          "freq": "660",
+          "dur": "0.08",
+          "type": "square",
+          "vol": "0.15"
+        },
+        "next": "b67",
+        "prev": "b65"
+      },
+      {
+        "id": "b67",
+        "defId": "pulse",
+        "actorId": "a1",
+        "x": 640,
+        "y": 342,
+        "values": {
+          "times": "2",
+          "delta": "18"
+        },
+        "next": "b68",
+        "prev": "b66"
+      },
+      {
+        "id": "b68",
+        "defId": "cameraShake",
+        "actorId": "a1",
+        "x": 640,
+        "y": 383,
+        "values": {
+          "power": "5"
+        },
+        "next": "b69",
+        "prev": "b67"
+      },
+      {
+        "id": "b69",
+        "defId": "say",
+        "actorId": "a1",
+        "x": 640,
+        "y": 424,
+        "values": {
+          "text": "join(\"+1: \", $score)"
+        },
+        "next": null,
+        "prev": "b68"
+      },
+      {
+        "id": "b140",
+        "defId": "whileActorPressed",
+        "actorId": "a1",
+        "x": 940,
+        "y": 40,
+        "values": {},
+        "next": "b141",
+        "prev": null
+      },
+      {
+        "id": "b141",
+        "defId": "spawnParticleActor",
+        "actorId": "a1",
+        "x": 940,
+        "y": 86,
+        "values": {
+          "color": "#cf6a5e",
+          "size": "3",
+          "speed": "1",
+          "life": "0.4"
+        },
+        "next": "b142",
+        "prev": "b140"
+      },
+      {
+        "id": "b142",
+        "defId": "wait",
+        "actorId": "a1",
+        "x": 940,
+        "y": 132,
+        "values": {
+          "sec": "0.12"
+        },
+        "next": null,
+        "prev": "b141"
+      },
+      {
+        "id": "b70",
+        "defId": "whenKeyPressed",
+        "actorId": "a1",
+        "x": 40,
+        "y": 760,
+        "values": {
+          "key": "p"
+        },
+        "next": "b71",
+        "prev": null
+      },
+      {
+        "id": "b71",
+        "defId": "toggleVar",
+        "actorId": "a1",
+        "x": 40,
+        "y": 809,
+        "values": {
+          "var": "physicsOn"
+        },
+        "next": "b72",
+        "prev": "b70"
+      },
+      {
+        "id": "b72",
+        "defId": "ifStart",
+        "actorId": "a1",
+        "x": 40,
+        "y": 851,
+        "values": {
+          "cond": "$physicsOn"
+        },
+        "next": "b73",
+        "prev": "b71"
+      },
+      {
+        "id": "b73",
+        "defId": "physicsEnable",
+        "actorId": "a1",
+        "x": 40,
+        "y": 892,
+        "values": {},
+        "next": "b74",
+        "prev": "b72"
+      },
+      {
+        "id": "b74",
+        "defId": "say",
+        "actorId": "a1",
+        "x": 40,
+        "y": 930,
+        "values": {
+          "text": "\"Физика вкл\""
+        },
+        "next": "b75",
+        "prev": "b73"
+      },
+      {
+        "id": "b75",
+        "defId": "else",
+        "actorId": "a1",
+        "x": 40,
+        "y": 971,
+        "values": {},
+        "next": "b76",
+        "prev": "b74"
+      },
+      {
+        "id": "b76",
+        "defId": "physicsDisable",
+        "actorId": "a1",
+        "x": 40,
+        "y": 1009,
+        "values": {},
+        "next": "b77",
+        "prev": "b75"
+      },
+      {
+        "id": "b77",
+        "defId": "say",
+        "actorId": "a1",
+        "x": 40,
+        "y": 1047,
+        "values": {
+          "text": "\"Физика выкл\""
+        },
+        "next": "b78",
+        "prev": "b76"
+      },
+      {
+        "id": "b78",
+        "defId": "ifEnd",
+        "actorId": "a1",
+        "x": 40,
+        "y": 1088,
+        "values": {},
+        "next": null,
+        "prev": "b77"
+      },
+      {
+        "id": "b80",
+        "defId": "whenMouseDown",
+        "actorId": "a1",
+        "x": 340,
+        "y": 760,
+        "values": {},
+        "next": "b81",
+        "prev": null
+      },
+      {
+        "id": "b81",
+        "defId": "spawnParticleXY",
+        "actorId": "a1",
+        "x": 340,
+        "y": 806,
+        "values": {
+          "x": "mouseX()",
+          "y": "mouseY()",
+          "angle": "90",
+          "color": "#7aa2f7",
+          "size": "5",
+          "speed": "2.5",
+          "life": "0.7"
+        },
+        "next": "b82",
+        "prev": "b80"
+      },
+      {
+        "id": "b82",
+        "defId": "soundBeep",
+        "actorId": "a1",
+        "x": 340,
+        "y": 852,
+        "values": {
+          "freq": "220",
+          "dur": "0.05",
+          "type": "triangle",
+          "vol": "0.08"
+        },
+        "next": null,
+        "prev": "b81"
+      },
+      {
+        "id": "b90",
+        "defId": "functionStart",
+        "actorId": "a1",
+        "x": 640,
+        "y": 760,
+        "values": {
+          "name": "updateScore",
+          "params": ""
+        },
+        "next": "b91",
+        "prev": null
+      },
+      {
+        "id": "b91",
+        "defId": "textSetContent",
+        "actorId": "a1",
+        "x": 640,
+        "y": 809,
+        "values": {
+          "text": "scoreText",
+          "content": "join(\"Счёт: \", $score)"
+        },
+        "next": "b92",
+        "prev": "b90"
+      },
+      {
+        "id": "b92",
+        "defId": "textSetContent",
+        "actorId": "a1",
+        "x": 640,
+        "y": 851,
+        "values": {
+          "text": "logText",
+          "content": "join(\"Кликов: \", length($history))"
+        },
+        "next": "b93",
+        "prev": "b91"
+      },
+      {
+        "id": "b93",
+        "defId": "functionReturn",
+        "actorId": "a1",
+        "x": 640,
+        "y": 893,
+        "values": {
+          "value": "$score"
+        },
+        "next": "b94",
+        "prev": "b92"
+      },
+      {
+        "id": "b94",
+        "defId": "functionEnd",
+        "actorId": "a1",
+        "x": 640,
+        "y": 934,
+        "values": {},
+        "next": null,
+        "prev": "b93"
+      },
+      {
+        "id": "b100",
+        "defId": "whenRun",
+        "actorId": "a2",
+        "x": 40,
+        "y": 1180,
+        "values": {},
+        "next": "b101",
+        "prev": null
+      },
+      {
+        "id": "b101",
+        "defId": "setSize",
+        "actorId": "a2",
+        "x": 40,
+        "y": 1226,
+        "values": {
+          "size": "55"
+        },
+        "next": "b102",
+        "prev": "b100"
+      },
+      {
+        "id": "b102",
+        "defId": "say",
+        "actorId": "a2",
+        "x": 40,
+        "y": 1267,
+        "values": {
+          "text": "\"Звезда\""
+        },
+        "next": "b103",
+        "prev": "b101"
+      },
+      {
+        "id": "b103",
+        "defId": "repeatStart",
+        "actorId": "a2",
+        "x": 40,
+        "y": 1308,
+        "values": {
+          "times": "180"
+        },
+        "next": "b104",
+        "prev": "b102"
+      },
+      {
+        "id": "b104",
+        "defId": "turnRight",
+        "actorId": "a2",
+        "x": 40,
+        "y": 1349,
+        "values": {
+          "deg": "3"
+        },
+        "next": "b105",
+        "prev": "b103"
+      },
+      {
+        "id": "b105",
+        "defId": "wait",
+        "actorId": "a2",
+        "x": 40,
+        "y": 1390,
+        "values": {
+          "sec": "0.02"
+        },
+        "next": "b106",
+        "prev": "b104"
+      },
+      {
+        "id": "b106",
+        "defId": "repeatEnd",
+        "actorId": "a2",
+        "x": 40,
+        "y": 1431,
+        "values": {},
+        "next": null,
+        "prev": "b105"
+      },
+      {
+        "id": "b110",
+        "defId": "whenActorPressed",
+        "actorId": "a2",
+        "x": 340,
+        "y": 1180,
+        "values": {},
+        "next": "b111",
+        "prev": null
+      },
+      {
+        "id": "b111",
+        "defId": "say",
+        "actorId": "a2",
+        "x": 340,
+        "y": 1226,
+        "values": {
+          "text": "\"Звезда не для кликов\""
+        },
+        "next": "b112",
+        "prev": "b110"
+      },
+      {
+        "id": "b112",
+        "defId": "changeSize",
+        "actorId": "a2",
+        "x": 340,
+        "y": 1267,
+        "values": {
+          "delta": "-10"
+        },
+        "next": null,
+        "prev": "b111"
+      },
+      {
+        "id": "b120",
+        "defId": "whenRun",
+        "actorId": "a3",
+        "x": 640,
+        "y": 1180,
+        "values": {},
+        "next": "b121",
+        "prev": null
+      },
+      {
+        "id": "b121",
+        "defId": "say",
+        "actorId": "a3",
+        "x": 640,
+        "y": 1226,
+        "values": {
+          "text": "\"Враг\""
+        },
+        "next": "b122",
+        "prev": "b120"
+      },
+      {
+        "id": "b122",
+        "defId": "setSize",
+        "actorId": "a3",
+        "x": 640,
+        "y": 1267,
+        "values": {
+          "size": "70"
+        },
+        "next": "b123",
+        "prev": "b121"
+      },
+      {
+        "id": "b123",
+        "defId": "whileStart",
+        "actorId": "a3",
+        "x": 640,
+        "y": 1308,
+        "values": {
+          "cond": "true"
+        },
+        "next": "b124",
+        "prev": "b122"
+      },
+      {
+        "id": "b124",
+        "defId": "moveRandom",
+        "actorId": "a3",
+        "x": 640,
+        "y": 1349,
+        "values": {
+          "steps": "20"
+        },
+        "next": "b125",
+        "prev": "b123"
+      },
+      {
+        "id": "b125",
+        "defId": "wait",
+        "actorId": "a3",
+        "x": 640,
+        "y": 1390,
+        "values": {
+          "sec": "0.2"
+        },
+        "next": "b126",
+        "prev": "b124"
+      },
+      {
+        "id": "b126",
+        "defId": "keepInStage",
+        "actorId": "a3",
+        "x": 640,
+        "y": 1431,
+        "values": {},
+        "next": "b127",
+        "prev": "b125"
+      },
+      {
+        "id": "b127",
+        "defId": "whileEnd",
+        "actorId": "a3",
+        "x": 640,
+        "y": 1469,
+        "values": {},
+        "next": null,
+        "prev": "b126"
+      },
+      {
+        "id": "b130",
+        "defId": "whenActorPressed",
+        "actorId": "a3",
+        "x": 940,
+        "y": 1180,
+        "values": {},
+        "next": "b131",
+        "prev": null
+      },
+      {
+        "id": "b131",
+        "defId": "cameraShake",
+        "actorId": "a3",
+        "x": 940,
+        "y": 1226,
+        "values": {
+          "power": "10"
+        },
+        "next": "b132",
+        "prev": "b130"
+      },
+      {
+        "id": "b132",
+        "defId": "soundBeep",
+        "actorId": "a3",
+        "x": 940,
+        "y": 1267,
+        "values": {
+          "freq": "120",
+          "dur": "0.12",
+          "type": "sawtooth",
+          "vol": "0.18"
+        },
+        "next": "b133",
+        "prev": "b131"
+      },
+      {
+        "id": "b133",
+        "defId": "say",
+        "actorId": "a3",
+        "x": 940,
+        "y": 1309,
+        "values": {
+          "text": "\"Ой!\""
+        },
+        "next": null,
+        "prev": "b132"
+      },
+      {
+        "id": "b143",
+        "defId": "whenRun",
+        "actorId": "a1",
+        "x": 350,
+        "y": 0,
+        "values": {},
+        "next": "b30",
+        "prev": null
+      }
+    ],
+    "vars": [
+      {
+        "id": "v1",
+        "name": "score",
+        "value": 0,
+        "visible": true,
+        "owner": "global"
+      },
+      {
+        "id": "v2",
+        "name": "bestScore",
+        "value": 0,
+        "visible": false,
+        "owner": "global"
+      },
+      {
+        "id": "v3",
+        "name": "physicsOn",
+        "value": false,
+        "visible": false,
+        "owner": "global"
+      },
+      {
+        "id": "v4",
+        "name": "speed",
+        "value": 8,
+        "visible": false,
+        "owner": "global"
+      }
+    ],
+    "lists": [
+      {
+        "id": "l1",
+        "name": "history",
+        "items": [],
+        "owner": "global"
+      }
+    ],
+    "resources": [],
+    "texts": []
+  }
+}

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090d">
+
+<title>Pocket Slop — что-то на нелегальном</title>
+<meta name="description" content="Лёгкий карманный движок для игр и программ на логических блоках. ПК и телефон. Блоки, физика, интернет, текст, перо, частицы, звук, хранилище, свои блоки через JavaScript и проект в .slop. Без React, без Webpack, на блессе.">
+
+<link rel="icon" type="image/png" href="logo.png?v=1">
+<link rel="shortcut icon" type="image/png" href="logo.png?v=1">
+<link rel="apple-touch-icon" href="logo.png?v=1">
+
+<meta property="og:title" content="Pocket Slop — что-то на нелегальном">
+<meta property="og:description" content="Карманный движок для игр и программ на логических блоках. Открыл, собрал, запустил, сохранил .slop. ПК и телефон.">
+<meta property="og:image" content="logo.png?v=1">
+<meta property="og:type" content="website">
+
+<link rel="stylesheet" href="css/home.css">
+</head>
+
+<body class="home">
+
+<!-- ШАПКА -->
+<div class="topbar">
+  <div class="brand">
+    <img class="logo logo-img" src="logo.png?v=1" alt="Pocket Slop">
+    <span class="brand-name">Pocket Slop</span>
+  </div>
+
+  <nav class="nav">
+    <a href="#vibe">Вайб</a>
+    <a href="#inside">Внутри</a>
+    <a href="#powers">Величие</a>
+    <a href="#mobile">Телефон</a>
+    <a href="#potential">Потенциал</a>
+    <a href="#format">.slop</a>
+    <a href="#xp">XP</a>
+    <a href="#start">Старт</a>
+  </nav>
+
+  <a class="btn btn-top" href="editor.html">Открыть конструктор</a>
+</div>
+
+<!-- ГЕРОЙ -->
+<section class="hero" id="vibe">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1>
+        Лёгкий движок,<br>
+        который <span class="accent">оседает в голове</span>
+      </h1>
+
+      <p class="lead">
+        Собирай игры и программы логическими блоками.
+        Без React, без Webpack, без тяжёлого шума.
+        Всё на блессе: актёры, движение, переменные, списки, события, физика, интернет,
+        текст, перо, частицы, звук, хранилище, свои блоки через JavaScript и проект в <code>.slop</code>.
+      </p>
+
+      <p class="lead lead-2">
+        Свэг не в кислотных кнопках, а в том, что это едет даже там, где другие даже не кашляют.
+        И да — <b>телефон тоже в кармане</b>: отдельная мобильная версия для тех, у кого нет ПК, но уже есть идея.
+      </p>
+
+      <div class="cta">
+        <a class="btn btn-primary" href="editor.html">Начать создавать</a>
+        <a class="btn btn-accent" href="mobile.html">Мобильная версия</a>
+        <a class="btn btn-ghost" href="docs.html">Документация</a>
+        <a class="btn btn-ghost" href="#powers">Что внутри</a>
+        <a class="btn btn-ghost" href="#potential">Какой потенциал</a>
+      </div>
+
+      <p class="whisper">
+        Карманный slop не вызывает брейнрот. Он просто оставляет лёгкий привкус логики, если смотреть слишком внимательно.
+      </p>
+    </div>
+
+    <div class="hero-art">
+      <img class="hero-logo" src="logo.png?v=1" alt="Pocket Slop">
+      <div class="hero-art-caption">Pocket Slop · v0.10 · mobile ready</div>
+    </div>
+  </div>
+</section>
+
+<!-- СТАТИСТИКА -->
+<section class="stats">
+  <div class="stat">
+    <b>0</b>
+    <span>зависимостей<br>чистый HTML / CSS / JS</span>
+  </div>
+  <div class="stat">
+    <b>.slop</b>
+    <span>экспорт и импорт<br>включая свои блоки</span>
+  </div>
+  <div class="stat">
+    <b>PC + 📱</b>
+    <span>редактор и телефон<br>один проект, два входа</span>
+  </div>
+  <div class="stat">
+    <b>XP</b>
+    <span>friendly<br>для слабых ноутбуков</span>
+  </div>
+  <div class="stat">
+    <b>fx</b>
+    <span>редактор выражений<br>без ручного ада</span>
+  </div>
+  <div class="stat">
+    <b>JS</b>
+    <span>свои блоки<br>через JavaScript</span>
+  </div>
+</section>
+
+<!-- ВАЙБ -->
+<section class="vibe">
+  <h2>Какой вайб</h2>
+
+  <div class="vibe-grid">
+    <div class="vibe-card">
+      <h3>Тёмно, но не душно</h3>
+      <p>
+        Интерфейс не орёт цветами. Он держит ровный дымный фон, мягкие контрасты и спокойную сетку.
+        Глаза не устают, рука не дёргается, мысль не утекает.
+      </p>
+    </div>
+
+    <div class="vibe-card">
+      <h3>Лёгкий, как карман</h3>
+      <p>
+        Pocket Slop не просит мощный ПК. Он сделан для тех, кто ценит простоту:
+        открыл сайт, собрал блоки, запустил, сохранил .slop. Без лишней инфраструктуры.
+      </p>
+    </div>
+
+    <div class="vibe-card">
+      <h3>На флексе, но по делу</h3>
+      <p>
+        Здесь нет показухи ради показухи. На флексе — только суть:
+        статичные файлы, любой хостинг, быстрый запуск, понятный формат проекта.
+      </p>
+    </div>
+
+    <div class="vibe-card">
+      <h3>Slop в хорошем смысле</h3>
+      <p>
+        Лёгкий, живой, немного дерзкий, но честный. Он не обещает AAA сразу.
+        Он даёт первое: открыть, собрать, запустить, сохранить и поверить, что можно дальше.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ВНУТРИ (база) -->
+<section class="inside" id="inside">
+  <h2>Что внутри</h2>
+
+  <div class="inside-grid">
+    <div class="inside-card">
+      <h3>Блоки без детсада</h3>
+      <p>
+        Форма блоков напоминает Scratch, но палитра спокойная, взрослая, тёмная.
+        Не игрушка для малышей, а карманный инструмент для сборки логики.
+      </p>
+    </div>
+
+    <div class="inside-card">
+      <h3>Несколько актёров</h3>
+      <p>
+        Каждый актёр — отдельная сущность: позиция, направление, размер, изображение, видимость и свой набор блоков.
+        Роберт может стоять справа, Платина может приходить из угла, а сцена не обязана быть разговорной.
+      </p>
+    </div>
+
+    <div class="inside-card">
+      <h3>Переменные и списки</h3>
+      <p>
+        Глобальные и локальные переменные. Глобальные и локальные списки.
+        Доступ к элементам, длине, проверкам, случайным значениям и сборке строк.
+      </p>
+    </div>
+
+    <div class="inside-card">
+      <h3>Редактор выражений</h3>
+      <p>
+        Не нужно помнить синтаксис. Нажимаешь <code>fx</code> — и собираешь выражение кнопками:
+        переменные, списки, актёр, клавиши, мышь, математика, логика, функции, интернет, физика, текст.
+      </p>
+    </div>
+
+    <div class="inside-card">
+      <h3>События</h3>
+      <p>
+        Запуск, нажатие актёра, отпускание, удержание, клавиши, мышь на сцене.
+        Можно делать не просто анимацию, а реакцию на игрока.
+      </p>
+    </div>
+
+    <div class="inside-card">
+      <h3>.slop как сейв</h3>
+      <p>
+        Весь проект сохраняется в один файл: актёры, блоки, переменные, списки, ресурсы, тексты и свои блоки.
+        Потом импортируешь и продолжаешь с того места, где оставил вайб.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ВЕЛИЧИЕ (новое) -->
+<section class="powers" id="powers">
+  <h2>Что теперь величие</h2>
+  <p class="powers-lead">
+    Pocket Slop перестал быть «просто блоками». Ниже — то, что уже живёт в движке и что новичок может потрогать в первую минуту.
+  </p>
+
+  <div class="powers-grid">
+    <div class="power-card">
+      <h3>Свои блоки через JavaScript</h3>
+      <p>
+        Кнопка <b>«Свой блок»</b> в верхней панели. Пишешь ID, шаблон, поля и JS-логику — и блок появляется в палитре.
+        Pocket Slop перестаёт быть закрытым набором и становится платформой расширения.
+      </p>
+    </div>
+
+    <div class="power-card">
+      <h3>Функции и параметры</h3>
+      <p>
+        Свои функции без копипасты. Параметры, возврат значения, вызов из блоков.
+        HTTP-ответ может сам будить функцию-обработчик — без ручных переменных.
+      </p>
+    </div>
+
+    <div class="power-card">
+      <h3>Интернет и HTTP</h3>
+      <p>
+        GET, POST, PUT, DELETE, PATCH, HEAD, OPTIONS. Ответ в переменные или в функцию.
+        <code>httpJson("message")</code>, <code>httpStatus()</code>, <code>httpOk()</code> — сервер уже в кармане.
+      </p>
+    </div>
+
+    <div class="power-card">
+      <h3>Базовая физика</h3>
+      <p>
+        Скорость, сила, масса, трение, упругость, гравитация, прыжки, притяжение, отталкивание,
+        коллизии с краями и между актёрами. Аркады, платформеры, клигеры — уже на месте.
+      </p>
+    </div>
+
+    <div class="power-card">
+      <h3>Текст на сцене</h3>
+      <p>
+        Отдельные надписи, а не только речевые пузыри: цвет, размер, шрифт, поворот, прозрачность, тень, обводка, фон, выравнивание.
+        HUD, вывески, субтитры — всё живое.
+      </p>
+    </div>
+
+    <div class="power-card">
+      <h3>Перо</h3>
+      <p>
+        Рисуй следом за актёром: точки, линии, штампы, цвет и размер пера.
+        Генеративная графика, черепашья логика, визуальные эксперименты — без canvas-кода руками.
+      </p>
+    </div>
+
+    <div class="power-card">
+      <h3>Частицы</h3>
+      <p>
+        Искры, дым, пыль, взрывы. Гравитация частиц, жизнь, скорость, угол.
+        Клик по актёру — и из него летит золото.
+      </p>
+    </div>
+
+    <div class="power-card">
+      <h3>Камера</h3>
+      <p>
+        Движение, зум, следование за актёром, тряска.
+        Платформер с большой сценой уже не мечта, а пара блоков.
+      </p>
+    </div>
+
+    <div class="power-card">
+      <h3>Звук без файлов</h3>
+      <p>
+        Простые сигналы через Web Audio API: частота, длительность, тип волны, громкость.
+        Бип, тыц, ой — и проект зазвучал без mp3.
+      </p>
+    </div>
+
+    <div class="power-card">
+      <h3>Хранилище</h3>
+      <p>
+        Сохраняй переменные и текст в localStorage браузера. Лучший счёт, слоты, настройки — переживают перезагрузку.
+      </p>
+    </div>
+
+    <div class="power-card">
+      <h3>Датчики и строки/цвета</h3>
+      <p>
+        Клавиши, мышь, касания, время, FPS, расстояние до актёра, угол, случайные значения.
+        Строковые и цветовые функции: <code>upper()</code>, <code>split()</code>, <code>rgb()</code>, <code>randomColor()</code>.
+      </p>
+    </div>
+
+    <div class="power-card power-card-special">
+      <h3>Документация и справка</h3>
+      <p>
+        Полная книга <code>docs.html</code>, контекстная справка в меню блока, помощь по выражениям,
+        простые объяснения каждого аргумента. Новичок не остаётся один на один с пустым экраном.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ТЕЛЕФОН -->
+<section class="mobile-sec" id="mobile">
+  <div class="mobile-inner">
+    <div class="mobile-copy">
+      <h2>Нет ПК? Pocket Slop уже в телефоне</h2>
+
+      <p>
+        Мобильная версия — это не урезанный просмотр. Это отдельный вход для создания:
+        палец вместо мыши, нижняя навигация вместо громоздких панелей, крупный редактор выражений,
+        touch-перетаскивание блоков, сцена в полноэкранном режиме и виртуальный геймпад через блок.
+      </p>
+
+      <p>
+        Человек открывает <code>mobile.html</code>, собирает актёра, добавляет логику,
+        запускает сцену, сохраняет <code>.slop</code> и позже продолжает на другом устройстве.
+        Это даёт то самое чувство: инструмент не спрашивает разрешения «у тебя есть ПК?».
+      </p>
+
+      <div class="cta">
+        <a class="btn btn-accent" href="mobile.html">Открыть мобильную версию</a>
+        <a class="btn btn-ghost" href="docs.html">Как это работает</a>
+      </div>
+    </div>
+
+    <div class="mobile-art">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-top">Pocket Slop Mobile</div>
+
+          <div class="phone-stage">
+            <div class="phone-actor"></div>
+            <div class="phone-bubble">Легенда запущена</div>
+          </div>
+
+          <div class="phone-pads">
+            <div class="phone-dpad">
+              <span class="pk up">▲</span>
+              <span class="pk left">◀</span>
+              <span class="pk right">▶</span>
+              <span class="pk down">▼</span>
+            </div>
+            <div class="phone-actions">
+              <span class="pk round">P</span>
+            </div>
+          </div>
+
+          <div class="phone-bottom">
+            <span>Блоки</span>
+            <span>Проект</span>
+            <span>Сцена</span>
+            <span class="active">Блок</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПОТЕНЦИАЛ -->
+<section class="potential" id="potential">
+  <h2>Ты упускаешь главное</h2>
+
+  <div class="potential-grid">
+    <div class="potential-card">
+      <h3>Не остановись на демке</h3>
+      <p>
+        Pocket Slop сейчас выглядит как карманный конструктор, но его настоящая ценность — не в готовом демо и не в блоках самих по себе.
+        Главная возможность — сделать производительную игру, которая однажды перестанет быть просто сценой во вкладке.
+      </p>
+    </div>
+
+    <div class="potential-card">
+      <h3>Закладывай основу</h3>
+      <p>
+        Если остаться только на «погонять актёров», вайб будет, свэг будет, а потенциал уйдёт мимо.
+        Настоящий ход — закладывать фундамент для чего-то большего: проекта, который сможет расти, ускоряться и жить отдельно от браузера.
+      </p>
+    </div>
+
+    <div class="potential-card">
+      <h3>Свои блоки — это семя</h3>
+      <p>
+        JavaScript-расширение уже здесь. Сегодня это блоки в палитре.
+        Завтра — библиотека, шаблон, плагин, а потом и компилируемый <code>op</code> в нормальной схеме проекта.
+        Хороший .slop сегодня — это не сейв. Это семя.
+      </p>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <b>Сейчас</b>
+      <span>сборка логики, актёры, события, переменные, списки, физика, интернет, текст, перо, частицы, камера, звук, свои блоки</span>
+    </div>
+    <div class="tl-arrow">→</div>
+    <div class="tl-item">
+      <b>Дальше</b>
+      <span>производительная игра, которая не боится слабых машин, миграция схемы, чистые statements / expressions</span>
+    </div>
+    <div class="tl-arrow">→</div>
+    <div class="tl-item">
+      <b>Потом</b>
+      <span>что-то большое, если не выжечь искру на первом демо</span>
+    </div>
+  </div>
+</section>
+
+<!-- ФОРМАТ -->
+<section class="format" id="format">
+  <h2>Формат .slop</h2>
+
+  <p class="format-lead">
+    Файл <code>.slop</code> — это обычный JSON с фирменным расширением.
+    Внутри лежит состояние проекта: актёры, блоки, переменные, списки, ресурсы, тексты и свои блоки.
+    Никакой чёрной магии. Ну, почти.
+  </p>
+
+<pre class="code">
+{
+  "format": "pocket-slop-project",
+  "version": 1,
+  "state": {
+    "actors":   [],
+    "blocks":   [],
+    "vars":     [],
+    "lists":    [],
+    "resources":[],
+    "texts":    [],
+    "customBlocks": []
+  },
+  "aftertaste": "light"
+}
+</pre>
+
+  <p class="format-note">
+    Такой файл можно хранить у себя, пересылать друзьям, заливать на хостинг или использовать как основу для будущих версий.
+    Свои блоки внутри <code>.slop</code> выполняются как JavaScript — загружай только то, чему доверяешь.
+    Если после долгого просмотра JSON начинает казаться ритмом — это нормально. Просто закрой вкладку. Или не закрывай.
+  </p>
+</section>
+
+<!-- XP -->
+<section class="xp" id="xp">
+  <h2>Если сидишь на Windows XP</h2>
+
+  <p class="xp-lead">
+    Pocket Slop уже живёт как сайт, поэтому ничего скачивать и открывать с диска не нужно.
+    Но если заходишь с старого ноутбука на XP, держи простой ориентир, чтобы не словить обратный вайб.
+  </p>
+
+  <div class="xp-grid">
+    <div class="xp-card bad">
+      <h3>Не очень</h3>
+      <ul>
+        <li>Internet Explorer 8 — может открыть, но без нормальной магии с файлами и современными стилями.</li>
+        <li>Слишком тяжёлые браузеры на слабом железе — не лучший вайб.</li>
+        <li>Ожидать, что старый ноут потянет кислотные 3D-эффекты — тоже не стоит.</li>
+      </ul>
+    </div>
+
+    <div class="xp-card good">
+      <h3>Лучше так</h3>
+      <ul>
+        <li>Firefox 52 ESR — самый спокойный вариант для XP.</li>
+        <li>Разрешение 1024×768 и масштаб 100% — держат дымку без лишней нагрузки.</li>
+        <li>Если что-то не обновилось после правок — Ctrl + F5.</li>
+        <li>Сайт уже на хостинге: открыл, собрал, запустил, сохранил .slop.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="xp-trouble">
+    <h3>Если кнопки молчат</h3>
+    <ul>
+      <li>Нажми F12 и посмотри консоль: там обычно вся причина.</li>
+      <li>Проверь, что подключён <code>js/slop-io.js</code>.</li>
+      <li>Проверь, что в верхней панели есть <code>exportBtn</code>, <code>importBtn</code> и <code>createCustomBlockBtn</code>.</li>
+      <li>Не паникуй: Pocket Slop лёгкий, но старый браузер всё равно иногда хочет внимания.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- СТАРТ -->
+<section class="start" id="start">
+  <h2>Как начать</h2>
+
+  <ol class="steps">
+    <li>Открой конструктор на ПК или <a href="mobile.html">мобильную версию</a> на телефоне.</li>
+    <li>Добавь актёра или загрузи готовый <code>.slop</code>.</li>
+    <li>Собери поведение из блоков. Захочешь своё — жми <b>«Свой блок»</b>.</li>
+    <li>Нажми <b>Запустить</b>. На телефоне появится геймпад, если проект его включил.</li>
+    <li>Сохрани проект через <b>Экспорт .slop</b>.</li>
+    <li>Захололо — открой <a href="docs.html">документацию</a> и читай книгу простым языком.</li>
+  </ol>
+
+  <p class="start-note">
+    Не нужно устанавливать Node, npm, Webpack, React, Vue, Angular или что-то ещё, что обещает счастье, но забирает оперативку.
+    Просто сайт, браузер и блочки.
+  </p>
+
+  <div class="cta cta-center">
+    <a class="btn btn-primary" href="editor.html">Открыть Pocket Slop</a>
+    <a class="btn btn-accent" href="mobile.html">Открыть на телефоне</a>
+    <a class="btn btn-ghost" href="docs.html">Документация</a>
+  </div>
+</section>
+
+<!-- ФУТЕР -->
+<footer class="footer">
+  <div class="footer-brand">
+    <img class="logo logo-img logo-sm" src="logo.png?v=1" alt="Pocket Slop">
+    <span>Pocket Slop — конструктор игр и программ на логических блоках.</span>
+  </div>
+
+  <p class="footer-whisper">
+    Маленький вес. Плотный вайб. Если после остановки сцены блоки всё ещё выстраиваются в очереди — это не баг движка.
+  </p>
+
+  <p class="footer-tag">Made for low RAM, high focus, and quiet swag.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Slop — конструктор игр</title>
+<link rel="stylesheet" href="css/pocket.css">
+</head>
+
+<script>
+  window.PS_TRACK_ENDPOINT = 'api/log_visit.php';
+  window.PS_TRACK_PAGE = 'editor';
+</script>
+<script src="js/track.js" defer></script>
+
+<body>
+
+<div id="topbar">
+  <div class="brand">Pocket Slop</div>
+
+  <button id="runBtn" type="button">Запустить</button>
+  <button id="stopBtn" type="button">Стоп</button>
+  <button id="clearBtn" type="button">Очистить актёра</button>
+  <button id="clearProjectBtn" type="button" class="danger-btn">Очистить проект</button>
+
+  <button id="exportBtn" type="button">Экспорт .slop</button>
+  <button id="importBtn" type="button">Импорт .slop</button>
+  <input id="importFile" type="file" accept=".slop,.json,application/json,text/plain" style="display:none">
+
+  <button id="helpTopBtn" type="button" class="top-help-btn">Справка</button>
+
+  <span id="status">готов</span>
+</div>
+
+<div id="palette">
+  <div class="panel-title">Блоки</div>
+  <div id="paletteList"></div>
+</div>
+
+<div id="workspaceWrap">
+  <div id="workspace"></div>
+</div>
+
+<div id="inspector">
+
+  <div id="sectionStage" class="section sec-stage hidden">
+    <div class="panel-title collapsible">Сцена</div>
+    <div class="section-body">
+      <div id="stage">
+        <div id="monitorLayer"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section sec-actors">
+    <div class="panel-title collapsible">Актёры</div>
+    <div class="section-body">
+      <div id="actorList"></div>
+      <div class="actor-actions">
+        <button id="addActorBtn">Добавить</button>
+        <button id="delActorBtn">Удалить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section sec-actor">
+    <div class="panel-title collapsible">Выбранный актёр</div>
+    <div class="section-body">
+      <div class="form">
+        <label>Имя<br>
+          <input id="actorName" type="text" value="Актёр 1">
+        </label>
+        <label>X<br>
+          <input id="actorX" type="text" value="100">
+        </label>
+        <label>Y<br>
+          <input id="actorY" type="text" value="60">
+        </label>
+        <label>Направление<br>
+          <input id="actorDirection" type="text" value="90">
+        </label>
+        <label>Размер, %<br>
+          <input id="actorSize" type="text" value="100">
+        </label>
+        <label>Поворот изображения,°<br>
+          <input id="actorArtOffset" type="text" value="0">
+        </label>
+        <label>
+          <input id="actorVisible" type="checkbox" checked>
+          Видим
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section sec-images">
+    <div class="panel-title collapsible">Изображения</div>
+    <div class="section-body">
+      <div id="dropZone">
+        Перетащите файл из проводника сюда<br>
+        <small>или выберите вручную</small>
+      </div>
+
+      <input id="fileInput" type="file" accept="image/*">
+
+      <label style="display:block;margin:6px 10px;color:#8e96a5;">
+        URL картинки<br>
+        <input id="imageUrl" type="text" placeholder="https://...">
+      </label>
+
+      <button id="loadUrlBtn">Загрузить по URL</button>
+
+      <select id="resourceSelect"></select>
+      <button id="assignBtn">Назначить актёру</button>
+
+      <img id="imagePreview" alt="">
+
+      <div id="compatNote">
+        Для перетаскивания файлов из проводника нужен Firefox 52 ESR или современный браузер.
+        В IE8 используйте загрузку по URL.
+      </div>
+    </div>
+  </div>
+
+  <div class="section sec-vars">
+    <div class="panel-title collapsible">Переменные</div>
+    <div class="section-body">
+      <div class="form">
+        <label>Имя<br>
+          <input id="newVarName" type="text" placeholder="health">
+        </label>
+
+        <div class="scope-line">
+          Область:
+          <select id="varScope">
+            <option value="global">глобальная</option>
+            <option value="local">локальная актёра</option>
+          </select>
+        </div>
+
+        <button id="addVarBtn">Создать переменную</button>
+        <div id="varList"></div>
+      </div>
+      <div class="hint">
+        Глобальные переменные доступны всем актёрам.<br>
+        Локальные переменные доступны только выбранному актёру.
+      </div>
+    </div>
+  </div>
+
+  <div class="section sec-lists">
+    <div class="panel-title collapsible">Списки</div>
+    <div class="section-body">
+      <div class="form">
+        <label>Имя<br>
+          <input id="newListName" type="text" placeholder="items">
+        </label>
+
+        <div class="scope-line">
+          Область:
+          <select id="listScope">
+            <option value="global">глобальный</option>
+            <option value="local">локальный актёра</option>
+          </select>
+        </div>
+
+        <button id="addListBtn">Создать список</button>
+        <div id="listList"></div>
+
+        <label>Выбранный список<br>
+          <select id="listSelect" style="width:92%;"></select>
+        </label>
+
+        <label>Элементы, по одному в строке<br>
+          <textarea id="listItems" rows="4"></textarea>
+        </label>
+
+        <button id="applyListBtn">Применить список</button>
+      </div>
+      <div class="hint">
+        Локальные списки принадлежат выбранному актёру.<br>
+        Имена переменных и списков должны быть уникальными.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/model.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/expression-editor.js"></script>
+<script src="js/slop-zip.js"></script>
+<script src="js/slop-assets.js"></script>
+<script src="js/slop-io.js"></script>
+<script src="js/runtime.js"></script>
+<script src="js/blocks-pack.js"></script>
+<script src="js/functions-pack.js"></script>
+<script src="js/qol.js"></script>
+<script src="js/god-pack.js"></script>
+<script src="js/fullscreen.js"></script>
+<script src="js/mobile-controls.js"></script>
+<script src="js/custom-blocks.js"></script>
+<script src="js/gamepad-block.js"></script>
+<script src="js/custom-block-ui.js"></script>
+<script src="js/release-fixes.js"></script>
+<script src="js/docs-data.js"></script>
+<script src="js/docs-simple.js"></script>
+<script src="js/help.js"></script>
+<script src="js/actor-focus.js"></script>
+<script src="js/main.js"></script>
+<script src="js/gesture-core.js"></script>
+
+<audio id="p"></audio>
+
+  <script>
+    (function () {
+      const p = document.getElementById('p');
+      let i = 1;
+      p.volume = 0.1-0.1;
+
+      const play = () => { p.src = `music/swag${i}.mp3`; p.play().catch(() => {}); };
+
+      p.onended = () => { i = i % 10 + 1; play(); };
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '+' || e.key === '=') p.volume = Math.min(1, p.volume + 0.02);
+        if (e.key === '-' || e.key === '_') p.volume = Math.max(0, p.volume - 0.02);
+      });
+
+      document.addEventListener('click', play, { once: true }); // обход автоплей-политики
+      play();
+    })();
+  </script>
+
+</body>
+</html>

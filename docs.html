@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Slop Docs — Книга движка</title>
+<meta name="description" content="Документация Pocket Slop: блоки, выражения, события, физика, интернет, функции, примеры и формат .slop.">
+<link rel="stylesheet" href="css/docs.css">
+</head>
+
+<body class="docs-body">
+
+<header class="docs-header">
+  <div class="docs-brand">
+    <span class="docs-logo">PS</span>
+    <div>
+      <b>Pocket Slop Docs</b>
+      <span>Книга карманного движка</span>
+    </div>
+  </div>
+
+  <nav class="docs-nav">
+    <a href="index.html">Главная</a>
+    <a href="editor.html">Редактор</a>
+    <a href="mobile.html">Mobile</a>
+  </nav>
+</header>
+
+<div class="docs-layout">
+
+  <aside class="docs-sidebar">
+    <div class="docs-search-wrap">
+      <input id="docsSearch" type="text" placeholder="Поиск по документации...">
+    </div>
+
+    <div id="docsSidebar"></div>
+  </aside>
+
+  <main class="docs-main">
+    <div id="docsContent"></div>
+  </main>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/model.js"></script>
+<script src="js/docs-stubs.js"></script>
+
+<script src="js/blocks-pack.js"></script>
+<script src="js/functions-pack.js"></script>
+<script src="js/god-pack.js"></script>
+
+<script src="js/docs-data.js"></script>
+<script src="js/docs-simple.js"></script>
+<script src="js/docs.js"></script>
+
+</body>
+</html>
