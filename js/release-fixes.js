@@ -1,3 +1,5 @@
+/* Pocket Slop — release-fixes.js : тонкий compat-шим над editor.
+   Если PS.releaseFixes нигде не используется — можно убрать из html и в архив. */
 (function (PS) {
   var M = PS.model, ed = PS.editor;
   if (!M || !ed || M.__psReleaseFixesV3) return;
